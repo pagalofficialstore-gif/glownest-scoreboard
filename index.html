@@ -407,11 +407,11 @@ function renderOverlayPreviewMaybe(){}
 
 function sectionOverlayLink(){
   const base = location.origin + location.pathname;
-  const url = base + '?view=overlay&sport=' + currentSport + '&code=' + encodeURIComponent(SETTINGS.code) + '&db=' + encodeURIComponent(SETTINGS.url);
+  const url = base + '?view=overlay&code=' + encodeURIComponent(SETTINGS.code) + '&db=' + encodeURIComponent(SETTINGS.url);
   return `
   <div class="card">
     <h3>OBS Browser Source</h3>
-    <p class="note">Add a <b>Browser Source</b> in OBS, paste this URL, size 1920×1080. Background is transparent — place it over your camera/game source. This link always shows the <b>${SPORT_LABEL[currentSport]}</b> scoreboard you're currently editing. Keep this control panel open on a phone/laptop and the overlay updates live wherever OBS is running.</p>
+    <p class="note">Add a <b>Browser Source</b> in OBS, paste this URL, size 1920×1080. Background is transparent — place it over your camera/game source. One link is enough for every match: it always follows whichever sport tab is currently active in this control panel, so you don't need a separate link per sport. Keep this control panel open on a phone/laptop and the overlay updates live wherever OBS is running.</p>
     <div class="copybox">
       <input type="text" readonly id="overlayUrl" value="${escapeHtml(url)}">
       <button class="btn small" id="copyOverlayBtn">Copy</button>
