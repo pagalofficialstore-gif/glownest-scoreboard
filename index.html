@@ -219,10 +219,14 @@ function loadSettings(){
 }
 function saveSettings(s){ try{ localStorage.setItem(LS_KEY, JSON.stringify(s)); }catch(e){} }
 let SETTINGS = loadSettings();
-if(isOverlay){
+{
+  // A code/db in the URL (control-panel link shared to another phone, or the
+  // OBS overlay link) always wins and is remembered on this device, so the
+  // same link opened on any phone/browser joins the same synced scoreboard.
   const urlCode = qs('code'); const urlDbUrl = qs('db');
   if(urlCode) SETTINGS.code = urlCode;
   if(urlDbUrl) SETTINGS.url = decodeURIComponent(urlDbUrl);
+  if(urlCode || urlDbUrl) saveSettings(SETTINGS);
 }
 if(!SETTINGS.code){ SETTINGS.code = uid()+uid(); saveSettings(SETTINGS); }
 
@@ -408,7 +412,16 @@ function renderOverlayPreviewMaybe(){}
 function sectionOverlayLink(){
   const base = location.origin + location.pathname;
   const url = base + '?view=overlay&code=' + encodeURIComponent(SETTINGS.code) + '&db=' + encodeURIComponent(SETTINGS.url);
+  const controlUrl = base + '?code=' + encodeURIComponent(SETTINGS.code) + '&db=' + encodeURIComponent(SETTINGS.url);
   return `
+  <div class="card">
+    <h3>Control Panel Link (open on other phones)</h3>
+    <p class="note">Share this link to score from <b>multiple phones at once</b> — open it on any phone/laptop and it joins this same scoreboard automatically (no need to type the Sync Code in by hand). Everyone's taps sync through the cloud.</p>
+    <div class="copybox">
+      <input type="text" readonly id="controlUrl" value="${escapeHtml(controlUrl)}">
+      <button class="btn small" id="copyControlBtn">Copy</button>
+    </div>
+  </div>
   <div class="card">
     <h3>OBS Browser Source</h3>
     <p class="note">Add a <b>Browser Source</b> in OBS, paste this URL, size 1920×1080. Background is transparent — place it over your camera/game source. One link is enough for every match: it always follows whichever sport tab is currently active in this control panel, so you don't need a separate link per sport. Keep this control panel open on a phone/laptop and the overlay updates live wherever OBS is running.</p>
@@ -426,6 +439,12 @@ function sectionOverlayLink(){
   </div>`;
 }
 function bindOverlayLink(){
+  document.getElementById('copyControlBtn').onclick = ()=>{
+    const inp = document.getElementById('controlUrl');
+    inp.select(); document.execCommand('copy');
+    navigator.clipboard && navigator.clipboard.writeText(inp.value).catch(()=>{});
+    toast('Control panel link copied');
+  };
   document.getElementById('copyOverlayBtn').onclick = ()=>{
     const inp = document.getElementById('overlayUrl');
     inp.select(); document.execCommand('copy');
