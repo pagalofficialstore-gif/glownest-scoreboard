@@ -292,19 +292,19 @@ function volleyballControlsHtml(){
     </div>
     ${winner?`<div class="winner-banner">🏆 ${escapeHtml(winner)} wins the match ${v.setsA}-${v.setsB}!</div>`:''}
     <div class="score-display">
-      <div style="text-align:center;"><div class="note">${escapeHtml(MATCH.teamA.short)} ${v.server==='A'?'🏐':''}</div><div class="num">${v.pointsA}</div><div class="note">Sets won: ${v.setsA}</div></div>
+      <div style="text-align:center;"><div class="note">${escapeHtml(MATCH.teamA.name)} ${v.server==='A'?'🏐':''}</div><div class="num">${v.pointsA}</div><div class="note">Sets won: ${v.setsA}</div></div>
       <div class="sep">:</div>
-      <div style="text-align:center;"><div class="note">${escapeHtml(MATCH.teamB.short)} ${v.server==='B'?'🏐':''}</div><div class="num">${v.pointsB}</div><div class="note">Sets won: ${v.setsB}</div></div>
+      <div style="text-align:center;"><div class="note">${escapeHtml(MATCH.teamB.name)} ${v.server==='B'?'🏐':''}</div><div class="num">${v.pointsB}</div><div class="note">Sets won: ${v.setsB}</div></div>
     </div>
     <p class="note" style="text-align:center;">Playing to ${target} (win by 2). ${v.history.length?('Sets so far: '+v.history.map(h=>h.a+'-'+h.b).join(', ')):''}</p>
     ${winner?'':`
     <div class="row" style="justify-content:center;">
-      <button class="btn big" data-pt="A" style="background:${MATCH.teamA.color};">+1 ${escapeHtml(MATCH.teamA.short)}</button>
-      <button class="btn big" data-pt="B" style="background:${MATCH.teamB.color};">+1 ${escapeHtml(MATCH.teamB.short)}</button>
+      <button class="btn big" data-pt="A" style="background:${MATCH.teamA.color};">+1 ${escapeHtml(MATCH.teamA.name)}</button>
+      <button class="btn big" data-pt="B" style="background:${MATCH.teamB.color};">+1 ${escapeHtml(MATCH.teamB.name)}</button>
     </div>
     <div class="row" style="justify-content:center;margin-top:10px;">
-      <button class="btn secondary small" data-unpt="A">−1 ${escapeHtml(MATCH.teamA.short)}</button>
-      <button class="btn secondary small" data-unpt="B">−1 ${escapeHtml(MATCH.teamB.short)}</button>
+      <button class="btn secondary small" data-unpt="A">−1 ${escapeHtml(MATCH.teamA.name)}</button>
+      <button class="btn secondary small" data-unpt="B">−1 ${escapeHtml(MATCH.teamB.name)}</button>
       <button class="btn secondary small" id="toggleServerBtn">⇄ Toggle Server</button>
       <button class="btn danger small" id="endSetBtn">End Set Now</button>
     </div>`}
@@ -316,10 +316,10 @@ function volleyballControlsHtml(){
   <div class="card">
     <h3>Manual correction</h3>
     <div class="grid2">
-      <div class="field"><label>${escapeHtml(MATCH.teamA.short)} points / sets</label>
+      <div class="field"><label>${escapeHtml(MATCH.teamA.name)} points / sets</label>
         <div class="row"><input type="number" id="vbManA_pts" value="${v.pointsA}" min="0"><input type="number" id="vbManA_sets" value="${v.setsA}" min="0"></div>
       </div>
-      <div class="field"><label>${escapeHtml(MATCH.teamB.short)} points / sets</label>
+      <div class="field"><label>${escapeHtml(MATCH.teamB.name)} points / sets</label>
         <div class="row"><input type="number" id="vbManB_pts" value="${v.pointsB}" min="0"><input type="number" id="vbManB_sets" value="${v.setsB}" min="0"></div>
       </div>
     </div>

@@ -51,14 +51,20 @@ function overlayFootball(A,B,f){
   <div class="subline">🟨${f.cardsA.yellow} 🟥${f.cardsA.red} &nbsp; ${escapeHtml(A.name)} vs ${escapeHtml(B.name)} &nbsp; 🟨${f.cardsB.yellow} 🟥${f.cardsB.red}</div>`;
 }
 
+function vbInitials(name){
+  const words = (name||'').trim().split(/\s+/).filter(Boolean);
+  if(words.length===0) return '';
+  if(words.length===1) return words[0].slice(0,3).toUpperCase();
+  return words.slice(0,3).map(w=>w[0]).join('').toUpperCase();
+}
 function overlayVolleyball(M,v){
   const A = M.teamA, B = M.teamB;
   const flagA = A.logo
     ? `<img src="${A.logo}" alt="">`
-    : `<div class="vb-badge" style="background:${A.color};">${escapeHtml(A.short)}</div>`;
+    : `<div class="vb-badge" style="background:${A.color};">${escapeHtml(vbInitials(A.name))}</div>`;
   const flagB = B.logo
     ? `<img src="${B.logo}" alt="">`
-    : `<div class="vb-badge" style="background:${B.color};">${escapeHtml(B.short)}</div>`;
+    : `<div class="vb-badge" style="background:${B.color};">${escapeHtml(vbInitials(B.name))}</div>`;
   const mid = M.tournamentLogo
     ? `<img src="${M.tournamentLogo}" alt="">`
     : (M.tournamentName ? `<span class="vb-tname">${escapeHtml(M.tournamentName)}</span>` : `<span class="vb-tname">🏐</span>`);
@@ -68,13 +74,13 @@ function overlayVolleyball(M,v){
   return `
   <div class="vb-bug">
     <div class="vb-seg vb-flag">${flagA}</div>
-    <div class="vb-seg vb-abbr" style="background:linear-gradient(135deg,${A.color},#2a1250);">${serveA}${escapeHtml(A.short)}</div>
+    <div class="vb-seg vb-abbr" style="background:linear-gradient(135deg,${A.color},#2a1250);">${serveA}${escapeHtml(A.name)}</div>
     <div class="vb-seg vb-sets"><span>SETS</span><b>${v.setsA}</b></div>
     <div class="vb-seg vb-points">${v.pointsA}</div>
     <div class="vb-seg vb-mid">${mid}</div>
     <div class="vb-seg vb-points">${v.pointsB}</div>
     <div class="vb-seg vb-sets"><span>SETS</span><b>${v.setsB}</b></div>
-    <div class="vb-seg vb-abbr" style="background:linear-gradient(135deg,#2a1250,${B.color});">${escapeHtml(B.short)}${serveB}</div>
+    <div class="vb-seg vb-abbr" style="background:linear-gradient(135deg,#2a1250,${B.color});">${escapeHtml(B.name)}${serveB}</div>
     <div class="vb-seg vb-flag">${flagB}</div>
   </div>
   <div class="vb-subline">${winnerName ? `🏆 ${escapeHtml(winnerName)} WINS THE MATCH` : `SET ${v.currentSet}${v.history.length?(' · '+v.history.map(h=>h.a+'-'+h.b).join('  ·  ')):''}`}</div>`;

@@ -107,7 +107,7 @@ body.overlay-mode #overlay{display:block;}
 .vb-flag{width:92px;background:#fff;padding:0;overflow:hidden;}
 .vb-flag img{width:100%;height:100%;object-fit:cover;display:block;}
 .vb-badge{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;font-family:"Oswald",sans-serif;}
-.vb-abbr{width:104px;color:#fff;font-weight:800;font-size:25px;letter-spacing:.02em;font-family:"Oswald",sans-serif;gap:6px;}
+.vb-abbr{min-width:104px;max-width:230px;padding:0 18px;color:#fff;font-weight:800;font-size:19px;letter-spacing:.01em;font-family:"Oswald",sans-serif;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .vb-serve{color:#ffd35c;font-size:12px;}
 .vb-sets{width:66px;background:#241043;color:#d9c9ff;flex-direction:column;gap:0;font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;}
 .vb-sets b{font-size:22px;color:#fff;font-family:"Oswald",sans-serif;line-height:1.1;}
@@ -329,7 +329,7 @@ function sectionSetup(){
       <div class="teamcard" style="border-color:${A.color}66;">
         <div class="field"><label>Team A Name</label><input type="text" id="teamAName" value="${escapeHtml(A.name)}"></div>
         <div class="grid2">
-          <div class="field"><label>Short Code</label><input type="text" id="teamAShort" maxlength="5" value="${escapeHtml(A.short)}"></div>
+          ${currentSport==='volleyball'?'':`<div class="field"><label>Short Code</label><input type="text" id="teamAShort" maxlength="5" value="${escapeHtml(A.short)}"></div>`}
           <div class="field"><label>Color</label><input type="color" id="teamAColor" value="${A.color}"></div>
         </div>
         <div class="field">
@@ -344,7 +344,7 @@ function sectionSetup(){
       <div class="teamcard" style="border-color:${B.color}66;">
         <div class="field"><label>Team B Name</label><input type="text" id="teamBName" value="${escapeHtml(B.name)}"></div>
         <div class="grid2">
-          <div class="field"><label>Short Code</label><input type="text" id="teamBShort" maxlength="5" value="${escapeHtml(B.short)}"></div>
+          ${currentSport==='volleyball'?'':`<div class="field"><label>Short Code</label><input type="text" id="teamBShort" maxlength="5" value="${escapeHtml(B.short)}"></div>`}
           <div class="field"><label>Color</label><input type="color" id="teamBColor" value="${B.color}"></div>
         </div>
         <div class="field">
@@ -376,8 +376,10 @@ function bindSetup(){
   b('tournamentName').oninput = e=>{ MATCH.tournamentName = e.target.value; schedulePush(); };
   b('teamAName').oninput = e=>{ MATCH.teamA.name = e.target.value; schedulePush(); renderOverlayPreviewMaybe(); };
   b('teamBName').oninput = e=>{ MATCH.teamB.name = e.target.value; schedulePush(); };
-  b('teamAShort').oninput = e=>{ MATCH.teamA.short = e.target.value.toUpperCase(); schedulePush(); };
-  b('teamBShort').oninput = e=>{ MATCH.teamB.short = e.target.value.toUpperCase(); schedulePush(); };
+  const teamAShortEl = b('teamAShort');
+  if(teamAShortEl) teamAShortEl.oninput = e=>{ MATCH.teamA.short = e.target.value.toUpperCase(); schedulePush(); };
+  const teamBShortEl = b('teamBShort');
+  if(teamBShortEl) teamBShortEl.oninput = e=>{ MATCH.teamB.short = e.target.value.toUpperCase(); schedulePush(); };
   b('teamAColor').oninput = e=>{ MATCH.teamA.color = e.target.value; schedulePush(); };
   b('teamBColor').oninput = e=>{ MATCH.teamB.color = e.target.value; schedulePush(); };
 
