@@ -268,8 +268,7 @@ function vbRedo(){
   MATCH.volleyball = vbRedoStack.pop();
   renderMain(); schedulePush(); toast('Redone');
 }
-function vbDecidingSet(v){ return (v.setsToWin||3)*2 - 1; }
-function vbTargetPoints(v){ return v.currentSet>=vbDecidingSet(v) ? 15 : 25; }
+function vbTargetPoints(v){ return v.pointsToWin||25; }
 function vbCheckMatchWinner(){
   const v = MATCH.volleyball;
   if(v.setsA>=(v.setsToWin||3)) v.matchWinner='A';
@@ -307,6 +306,10 @@ function volleyballControlsHtml(){
   </div>
   <div class="card">
     <h3>Manual correction</h3>
+    <div class="grid2">
+      <div class="field"><label>Points to win a set</label><input type="number" id="vbPointsToWin" value="${v.pointsToWin||25}" min="1"></div>
+      <div class="field"><label>Sets to win match</label><input type="number" id="vbSetsToWin" value="${v.setsToWin||3}" min="1"></div>
+    </div>
     <div class="grid2">
       <div class="field"><label>${escapeHtml(MATCH.teamA.name)} points / sets</label>
         <div class="row"><input type="number" id="vbManA_pts" value="${v.pointsA}" min="0"><input type="number" id="vbManA_sets" value="${v.setsA}" min="0"></div>
@@ -356,6 +359,8 @@ function bindVolleyballControls(){
 
   document.getElementById('vbManualApplyBtn').onclick = ()=>{
     vbPushUndo();
+    v.pointsToWin = clamp(parseInt(document.getElementById('vbPointsToWin').value,10)||25,1,99);
+    v.setsToWin   = clamp(parseInt(document.getElementById('vbSetsToWin').value,10)||3,1,9);
     v.pointsA = clamp(parseInt(document.getElementById('vbManA_pts').value,10)||0,0,999);
     v.setsA   = clamp(parseInt(document.getElementById('vbManA_sets').value,10)||0,0,9);
     v.pointsB = clamp(parseInt(document.getElementById('vbManB_pts').value,10)||0,0,999);
