@@ -282,14 +282,6 @@ function volleyballControlsHtml(){
   return `
   <div class="card">
     <h3>🏐 Volleyball — Set ${v.currentSet}</h3>
-    <div class="row" style="justify-content:center;gap:10px;margin-bottom:10px;">
-      <label class="note" style="display:flex;align-items:center;gap:6px;">Format:
-        <select id="vbFormatSelect">
-          <option value="3" ${(v.setsToWin||3)===3?'selected':''}>Best of 5 (to 3 sets)</option>
-          <option value="2" ${(v.setsToWin||3)===2?'selected':''}>Best of 3 (to 2 sets)</option>
-        </select>
-      </label>
-    </div>
     ${winner?`<div class="winner-banner">🏆 ${escapeHtml(winner)} wins the match ${v.setsA}-${v.setsB}!</div>`:''}
     <div class="score-display">
       <div style="text-align:center;"><div class="note">${escapeHtml(MATCH.teamA.name)} ${v.server==='A'?'🏐':''}</div><div class="num">${v.pointsA}</div><div class="note">Sets won: ${v.setsA}</div></div>
@@ -345,11 +337,6 @@ function volleyballEndSet(){
 }
 function bindVolleyballControls(){
   const v = MATCH.volleyball;
-  document.getElementById('vbFormatSelect').onchange = e=>{
-    vbPushUndo();
-    v.setsToWin = parseInt(e.target.value,10);
-    renderMain(); schedulePush(); toast('Format updated');
-  };
   document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{
     vbPushUndo();
     v['points'+b.dataset.pt]++; v.server=b.dataset.pt;
